@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21152f">
+<title>Para mi bebé ❤️</title>
+<style>
+  :root { --night:#171020; --plum:#39234d; --lilac:#c8a8e8; --rose:#f0c9df; --cream:#fff8f1; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; color:var(--cream);
+    font-family: Georgia, 'Times New Roman', serif;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(190,145,220,.20), transparent 28%),
+      radial-gradient(circle at 82% 75%, rgba(218,151,194,.15), transparent 30%),
+      linear-gradient(145deg,#171020,#2b1b3b 55%,#1b1426);
+    overflow-x:hidden;
+  }
+  .stars, .stars:before, .stars:after {
+    position:fixed; inset:0; pointer-events:none; content:"";
+    background-image:
+      radial-gradient(2px 2px at 12% 24%,#fff9 50%,transparent 60%),
+      radial-gradient(1px 1px at 34% 72%,#fff8 50%,transparent 60%),
+      radial-gradient(2px 2px at 71% 19%,#fff8 50%,transparent 60%),
+      radial-gradient(1px 1px at 88% 52%,#fff9 50%,transparent 60%),
+      radial-gradient(1px 1px at 55% 42%,#fff7 50%,transparent 60%),
+      radial-gradient(2px 2px at 23% 88%,#fff7 50%,transparent 60%);
+    opacity:.65; animation:twinkle 5s ease-in-out infinite alternate;
+  }
+  .stars:before { transform:translate(20px,30px); opacity:.5; }
+  .stars:after { transform:translate(-30px,-20px); opacity:.35; }
+  @keyframes twinkle { from{opacity:.3} to{opacity:.8} }
+  .wrap { position:relative; z-index:1; width:min(900px,92vw); margin:auto; padding:54px 0 70px; text-align:center; }
+  .eyebrow { color:#e5c9f2; letter-spacing:.22em; text-transform:uppercase; font:12px Arial,sans-serif; }
+  h1 { font-weight:normal; font-size:clamp(34px,7vw,62px); line-height:1.08; margin:18px 0 12px; }
+  .intro { color:#e8dce9; font-size:clamp(16px,2.5vw,19px); line-height:1.65; max-width:620px; margin:0 auto; }
+  .countdown { display:flex; justify-content:center; gap:12px; margin:34px auto 26px; flex-wrap:wrap; }
+  .time { width:90px; padding:15px 8px 12px; border:1px solid #d8b9e455; border-radius:15px; background:#ffffff0b; backdrop-filter:blur(6px); }
+  .number { display:block; font: bold 30px Arial,sans-serif; color:#f4d9ed; }
+  .unit { display:block; margin-top:5px; color:#cdb8d6; font:11px Arial,sans-serif; letter-spacing:.13em; text-transform:uppercase; }
+  .hint { color:#cdbbd4; font:13px Arial,sans-serif; margin:12px 0 32px; }
+  .envelope-area { margin:34px auto 0; min-height:210px; display:flex; align-items:center; justify-content:center; flex-direction:column; }
+  .envelope {
+    position:relative; width:210px; height:140px; border:0; cursor:not-allowed;
+    background:transparent; padding:0; opacity:.48; filter:grayscale(.2);
+    transition:transform .35s, opacity .35s, filter .35s;
+  }
+  .envelope.ready { cursor:pointer; opacity:1; filter:none; animation:float 2.8s ease-in-out infinite; }
+  .envelope.ready:hover { transform:translateY(-7px) scale(1.03); }
+  @keyframes float { 0%,100%{translate:0 0} 50%{translate:0 -9px} }
+  .env-back { position:absolute; inset:0; background:#a77ab8; border-radius:8px; box-shadow:0 18px 40px #0005; }
+  .env-front { position:absolute; inset:0; background:linear-gradient(145deg,#d9b5d7,#a978b4); clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%); border-radius:8px; }
+  .env-flap { position:absolute; inset:0; background:#edcde5; clip-path:polygon(0 0,100% 0,50% 62%); transform-origin:top; transition:transform .65s; z-index:3; border-radius:8px; }
+  .seal { position:absolute; z-index:4; left:50%; top:57%; transform:translate(-50%,-50%); color:#fff4f8; font-size:27px; text-shadow:0 2px 6px #70416e; }
+  .envelope.opened .env-flap { transform:rotateX(180deg); }
+  .env-letter { position:absolute; z-index:2; left:12px; right:12px; bottom:8px; height:105px; background:#fff8f1; border-radius:4px; transition:transform .7s; }
+  .envelope.opened .env-letter { transform:translateY(-65px); }
+  .lock-note { margin-top:18px; color:#e7d4ec; font-size:16px; }
+  .lock-note small { display:block; color:#c5b0cd; font:12px Arial,sans-serif; margin-top:7px; }
+  .open-btn { display:none; margin:16px auto 0; border:1px solid #e8c9e6; color:#fff8f1; background:#ffffff12; padding:12px 24px; border-radius:999px; font:14px Arial,sans-serif; cursor:pointer; }
+  .open-btn:hover { background:#ffffff25; }
+  .letter { display:none; text-align:left; margin:48px auto 0; max-width:760px; padding:clamp(24px,5vw,52px); color:#49364b; background:linear-gradient(145deg,#fffaf5,#f8eaf3); border-radius:18px; box-shadow:0 24px 70px #0005; line-height:1.85; font-size:17px; }
+  .letter.show { display:block; animation:appear .9s ease both; }
+  @keyframes appear { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+  .letter p { margin:0 0 18px; }
+  .letter .signoff { text-align:center; color:#81547d; font-style:italic; margin-top:28px; }
+  .footer { margin-top:48px; color:#bba8c5; font:12px Arial,sans-serif; letter-spacing:.06em; }
+  @media(max-width:480px) { .wrap{padding-top:42px}.time{width:76px}.number{font-size:25px}.letter{font-size:16px;line-height:1.8;padding:23px 20px} }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="wrap">
+  <div class="eyebrow">Una sorpresa para vos</div>
+  <h1>Para mi bebé hermosa</h1>
+  <p class="intro" id="intro">Hay algo que quiero decirte antes de empezar este nuevo año. Preparé una cartita para vos, pero vas a tener que esperar un poquito.</p>
+
+  <section class="countdown" id="countdown" aria-label="Cuenta regresiva">
+    <div class="time"><span class="number" id="days">00</span><span class="unit">Días</span></div>
+    <div class="time"><span class="number" id="hours">00</span><span class="unit">Horas</span></div>
+    <div class="time"><span class="number" id="minutes">00</span><span class="unit">Minutos</span></div>
+    <div class="time"><span class="number" id="seconds">00</span><span class="unit">Segundos</span></div>
+  </section>
+  <p class="hint" id="date-hint">Se va a desbloquear el 1 de enero a las 23:59 ❤️</p>
+
+  <div class="envelope-area">
+    <button class="envelope" id="envelope" type="button" aria-label="Abrir sobre" disabled>
+      <span class="env-back"></span><span class="env-letter"></span><span class="env-front"></span>
+      <span class="env-flap"></span><span class="seal">♥</span>
+    </button>
+    <div class="lock-note" id="lock-note">Todavía está cerradito, mi amor
+      <small>Volvé cuando llegue el momento ❤️</small>
+    </div>
+    <button class="open-btn" id="open-btn" type="button">Abrir mi cartita</button>
+  </div>
+
+  <article class="letter" id="letter">
+    <p>Mi bebé hermosa, feliz año nuevo mi amor ❤️</p>
+
+    <p>No sé muy bien cómo empezar esta carta ni cómo poner en palabras todo lo que me gustaría decirte, pero quería que antes de empezar este nuevo año tengas algo mío que puedas leer y que te recuerde lo importante que sos para mí. No quería dejar pasar esta noche sin agradecerte por todo lo que significaste para mí durante este año y por cada una de las cosas que vivimos juntos.</p>
+
+    <p>Si me hubieran dicho todo lo que íbamos a pasar cuando empezó este año no sé si me lo hubiese imaginado, porque la verdad es que vivimos muchísimas cosas, algunas que nos hicieron demasiado felices y otras que quizás no fueron tan fáciles de atravesar, pero acá estamos mi amor, terminando otro año juntos y pudiendo decir que seguimos eligiéndonos. Y no sabés lo feliz que me hace poder escribirte esto siendo tu novio, sabiendo que después de tantas cosas seguimos teniendo la oportunidad de compartir nuestras vidas.</p>
+
+    <p>Quiero agradecerte por cada momento que me regalaste, por cada tarde, cada abrazo, cada beso, cada risa y hasta por esas cosas que quizás para vos son pequeñas pero que para mí significan muchísimo. Porque no necesitás hacer algo extraordinario para hacerme feliz, muchas veces alcanza con tenerte al lado mío, con escuchar tu voz, con que me cuentes cómo estuvo tu día o simplemente saber que estás ahí. No te das una idea de lo lindo que es tener una persona como vos en mi vida y lo mucho que cambiaste mis días desde que llegaste.</p>
+
+    <p>También quiero que sepas que estoy muy orgulloso de vos mi amor, de todo lo que haces, de las veces que te esforzás aunque estés cansada, de las cosas que te proponés y de cómo seguís intentando incluso cuando hay días en los que parece que todo se hace un poquito más difícil. Ojalá este año te traiga muchísimas cosas lindas, que puedas cumplir cada uno de tus objetivos, que puedas disfrutar de tus logros y que nunca te olvides de lo capaz que sos. Yo quiero estar ahí para verte conseguir todo eso, para abrazarte cuando algo te salga bien y también para acompañarte cuando las cosas no salgan como esperabas. No quiero estar solamente en tus días felices, quiero que sepas que también podés contar conmigo cuando no tengas ganas de nada, cuando estés cansada o cuando simplemente necesites que alguien te abrace.</p>
+
+    <p>Y si hay algo que deseo para nosotros es que sigamos construyendo esto tan lindo que tenemos, que nunca perdamos las ganas de vernos, de compartir tiempo juntos, de contarnos nuestras cosas y de seguir conociéndonos incluso después de todo lo que ya sabemos uno del otro. Sé que no todos los días van a ser fáciles y que seguramente todavía nos quedan muchas cosas por aprender, pero no quiero que eso nos asuste. Yo no espero que tengamos una relación perfecta, quiero que tengamos una relación en la que podamos equivocarnos, hablar, aprender y seguir creciendo juntos. Quiero que siempre encuentres en mí a esa persona con la que puedas ser vos misma, sin vergüenza de llorar, de reírte, de contarme tus problemas o de mostrarme cuando algo te duele.</p>
+
+    <p>A veces me pongo a pensar en todas las cosas que todavía nos faltan vivir y me da una ilusión enorme. Nos faltan muchísimas fotos, muchísimas tardes juntos, lugares por conocer, cumpleaños por compartir, aniversarios, abrazos que todavía no nos dimos y un montón de recuerdos que todavía ni siquiera sabemos que vamos a tener. Nos faltan tantas cosas mi amor y de verdad espero que podamos vivirlas juntos. Quiero seguir acompañándote en tus proyectos, verte crecer, cumplir los míos y que de a poquito podamos ir haciendo realidad esas cosas que tantas veces hablamos. Hasta esas cosas tan simples que quizás algún día se conviertan en nuestros recuerdos favoritos.</p>
+
+    <p>Y hay algo que quiero que tengas siempre presente, nunca quiero que dudes de lo mucho que te amo ni de las ganas que tengo de seguir compartiendo mi vida con vos. No quiero que pienses que porque pase el tiempo voy a dejar de demostrarte lo importante que sos para mí. Quiero seguir conquistándote, seguir teniendo detalles con vos, seguir buscándote para darte un beso y seguir haciéndote sentir esa persona tan amada que sos. Porque yo no quiero acostumbrarme a tenerte y olvidarme de lo afortunado que soy por poder llamarte mi novia.</p>
+
+    <p>Si pudiera pedir algo esta noche no pediría que todo sea perfecto ni que nunca tengamos problemas, pediría que nunca nos falten las ganas de intentarlo, que podamos cuidarnos mucho y que la vida nos permita seguir coincidiendo en todos esos momentos que todavía nos esperan. Porque entre tantas cosas que podrían pasar, entre tantos caminos que podríamos tomar, yo sigo queriendo que el mío sea con vos.</p>
+
+    <p>Ojalá algún día podamos leer esta carta estando uno al lado del otro, quizás en algún lugar que hoy solamente imaginamos, y podamos mirar hacia atrás y recordar todo lo que tuvimos que vivir para llegar hasta ahí. Que podamos reírnos de nuestras primeras conversaciones, de nuestras primeras salidas, de todas esas veces que nos extrañamos y de lo mucho que soñábamos con tener más tiempo juntos. Y que en ese momento podamos decir que valió la pena cada esfuerzo, cada espera y cada paso que dimos para seguir construyendo nuestra historia.</p>
+
+    <p>No sé qué nos espera este año ni cuántas cosas van a cambiar, pero sí sé algo y es que quiero seguir estando para vos. Quiero que tengas a alguien que te escuche, que te cuide, que te acompañe y que te recuerde lo maravillosa que sos incluso cuando vos misma te olvides. Quiero seguir siendo tu compañero, tu novio, esa persona a la que puedas acudir cuando necesites cariño y con la que puedas compartir hasta el día más aburrido de tu vida.</p>
+
+    <p>Gracias por este año mi gordita, gracias por cada cosa que hiciste por mí, por tu amor, por tu paciencia, por tus abrazos y por permitirme vivir tantas cosas lindas a tu lado. Gracias por ser mi compañera y por hacerme sentir que tengo a alguien con quien quiero compartir muchísimas cosas más.</p>
+
+    <p>Y por último quiero decirte que ojalá este no sea solamente otro año que empezamos juntos, sino uno de tantos que todavía nos quedan por compartir. Que dentro de muchos años podamos seguir abrazándonos a las doce, deseándonos feliz año y agradeciendo por tenernos. Porque si algo quiero es que pasen los años y que, entre todas las cosas que cambien en nuestras vidas, sigamos encontrándonos el uno en el otro.</p>
+
+    <p>Te amo muchísimo mi bebé hermosa, más de lo que muchas veces sé explicar y más de lo que estas palabras pueden llegar a demostrar. Espero que este año te haga muy feliz, que te regale todo eso que tanto deseás y que nunca te falten motivos para sonreír. Y si en algún momento las cosas se ponen difíciles, acordate de que acá tenés a alguien que te ama y que quiere seguir caminando a tu lado.</p>
+
+    <p class="signoff"><strong>Feliz año nuevo mi amor, por este año que termina, por todo lo que vivimos y por todos los años que todavía sueño con pasar a tu lado. Te elegiría una y mil veces más, mi bebé.</strong><br>Con todo mi amor ❤️</p>
+  </article>
+  <div class="footer">Hecho con mucho amor, solamente para vos ❤️</div>
+</main>
+<script>
+  // Desbloqueo: 1 de enero de 2027 a las 23:59, hora de Argentina (UTC-3).
+  const unlockAt = new Date('2027-01-01T23:59:00-03:00').getTime();
+  const envelope = document.getElementById('envelope');
+  const openBtn = document.getElementById('open-btn');
+  const note = document.getElementById('lock-note');
+  const intro = document.getElementById('intro');
+  const hint = document.getElementById('date-hint');
+  const countdown = document.getElementById('countdown');
+  const letter = document.getElementById('letter');
+  let unlocked = false;
+
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    countdown.style.display = 'none';
+    hint.textContent = 'Llegó el momento, mi amor. Hay algo que quiero decirte ❤️';
+    intro.textContent = 'Feliz año nuevo, mi bebé. Esta cartita es para vos.';
+    envelope.disabled = false;
+    envelope.classList.add('ready');
+    note.innerHTML = 'Tu cartita ya está lista, mi amor <small>Tocá el sobre para abrirlo ❤️</small>';
+  }
+
+  function updateCountdown() {
+    const now = Date.now();
+    const distance = unlockAt - now;
+    if (distance <= 0) { unlock(); return; }
+    const days = Math.floor(distance / 86400000);
+    const hours = Math.floor((distance % 86400000) / 3600000);
+    const minutes = Math.floor((distance % 3600000) / 60000);
+    const seconds = Math.floor((distance % 60000) / 1000);
+    document.getElementById('days').textContent = String(days).padStart(2,'0');
+    document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2,'0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2,'0');
+  }
+
+  function openLetter() {
+    if (!unlocked) return;
+    envelope.classList.add('opened');
+    openBtn.style.display = 'inline-block';
+    note.innerHTML = 'La escribí pensando en vos <small>Espero que te guste, mi bebé ❤️</small>';
+    openBtn.onclick = () => {
+      letter.classList.add('show');
+      openBtn.style.display = 'none';
+      letter.scrollIntoView({behavior:'smooth', block:'start'});
+    };
+  }
+
+  envelope.addEventListener('click', openLetter);
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
